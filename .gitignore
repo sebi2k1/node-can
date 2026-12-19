@@ -5,3 +5,6 @@ coverage
 
 npm-debug.log
 .nyc_output
+
+# graft's local graph cache — regenerable, not committed (run `graft build`).
+/graft/
