@@ -1,6 +1,13 @@
 # Changelog
 
-## Unreleased
+## [4.3.3] - 2026-12-19
+
+### Changed
+- Update `node-gyp` to 13.2.0 (the only runtime dependency change).
+- Update dev tooling: `@typescript-eslint/parser` 8.76.0,
+  `@typescript-eslint/eslint-plugin` 8.75.0, eslint 10.17.0, prettier 3.10.3,
+  eslint-config-prettier 10.2.0, globals 17.15.0, and `@types/node` 26.6.12.
+  TypeScript stays on 6.x until typescript-eslint supports TypeScript 7.
 
 ### Fixed
 - Install `linux-modules-extra` in CI only when the `vcan` module is not
