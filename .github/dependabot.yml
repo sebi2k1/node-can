@@ -4,3 +4,7 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "weekly"
+    ignore:
+      # typescript-eslint 8.x only supports typescript <6.1.0; remove once it supports TS 7
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
