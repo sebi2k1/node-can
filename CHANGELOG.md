@@ -11,6 +11,39 @@
 - Building the native addon now requires the `libsocketcan` development
   package.
 
+## [4.3.3] - 2026-12-19
+
+### Changed
+- Update `node-gyp` to 13.2.0 (the only runtime dependency change).
+- Update dev tooling: `@typescript-eslint/parser` 8.76.0,
+  `@typescript-eslint/eslint-plugin` 8.75.0, eslint 10.17.0, prettier 3.10.3,
+  eslint-config-prettier 10.2.0, globals 17.15.0, and `@types/node` 26.6.12.
+  TypeScript stays on 6.x until typescript-eslint supports TypeScript 7.
+
+### Fixed
+- Install `linux-modules-extra` in CI only when the `vcan` module is not
+  already available, since newer runner kernels ship it in `linux-modules`.
+
+## [4.3.2] - 2026-10-03
+
+### Security
+- Update locked transitive dependencies to patched versions: `undici` 8.11.2,
+  `js-yaml` 3.15.2 / 5.4.2, and `brace-expansion` 5.0.12.
+
+### Fixed
+- Refresh Ubuntu package indexes before installing CI prerequisites to avoid
+  stale package URLs, and install kernel modules noninteractively.
+
+## [4.3.1] - 2026-09-05
+
+### Fixed
+- `RawChannel` no longer stops permanently when a raw CAN socket reports the
+  recoverable `ENETDOWN` or `ENOBUFS` conditions through `POLLERR`. Pending
+  socket errors are inspected and cleared with `SO_ERROR`, allowing reception
+  to resume without consuming a queued CAN frame. Permanent interface removal
+  (`ENODEV`), hangups, invalid descriptors, and other polling failures still
+  stop the channel.
+
 ## [4.1.0] - 2026-05-17
 
 ### Fixed
