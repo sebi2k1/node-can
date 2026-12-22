@@ -28,6 +28,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y can-utils
+          sudo apt-get install -y libsocketcan-dev
           sudo apt-get install -y libnode-dev
           # Newer kernels ship vcan in the base linux-modules package and have no
           # linux-modules-extra package, so only install it when vcan is missing.
