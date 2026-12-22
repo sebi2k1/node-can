@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.3.4] - 2026-12-22
+
+### Fixed
+- Reject invalid signal offsets before integer conversion and use overflow-safe
+  bounds checks when encoding and decoding CAN/CAN-FD signals.
+- Correct signal extraction and encoding beyond byte 7 of CAN-FD frames,
+  preserve the high word when reconstructing decoded values, and honor signal
+  minimum and maximum bounds of zero.
+- Stop the channel reader thread before closing its socket, release initialized
+  synchronization resources, and prevent duplicate stop cleanup. Reset the stop
+  guard on each start so restarted channels can stop and release their handles.
+
 ## [4.3.3] - 2026-12-19
 
 ### Changed
