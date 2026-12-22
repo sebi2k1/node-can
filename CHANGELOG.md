@@ -1,8 +1,6 @@
 # Changelog
 
-## Unreleased
-
-## [4.3.2] - 2026-09-06
+## [4.3.4] - 2026-12-22
 
 ### Fixed
 - Reject invalid signal offsets before integer conversion and use overflow-safe
@@ -13,6 +11,29 @@
 - Stop the channel reader thread before closing its socket, release initialized
   synchronization resources, and prevent duplicate stop cleanup. Reset the stop
   guard on each start so restarted channels can stop and release their handles.
+
+## [4.3.3] - 2026-12-19
+
+### Changed
+- Update `node-gyp` to 13.2.0 (the only runtime dependency change).
+- Update dev tooling: `@typescript-eslint/parser` 8.76.0,
+  `@typescript-eslint/eslint-plugin` 8.75.0, eslint 10.17.0, prettier 3.10.3,
+  eslint-config-prettier 10.2.0, globals 17.15.0, and `@types/node` 26.6.12.
+  TypeScript stays on 6.x until typescript-eslint supports TypeScript 7.
+
+### Fixed
+- Install `linux-modules-extra` in CI only when the `vcan` module is not
+  already available, since newer runner kernels ship it in `linux-modules`.
+
+## [4.3.2] - 2026-10-03
+
+### Security
+- Update locked transitive dependencies to patched versions: `undici` 8.11.2,
+  `js-yaml` 3.15.2 / 5.4.2, and `brace-expansion` 5.0.12.
+
+### Fixed
+- Refresh Ubuntu package indexes before installing CI prerequisites to avoid
+  stale package URLs, and install kernel modules noninteractively.
 
 ## [4.3.1] - 2026-09-05
 
